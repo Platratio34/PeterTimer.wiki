@@ -12,10 +12,6 @@ Time remaining in ticks
 
 Internal timer name
 
-### `private boolean showOnlyTime`
-
-UNUSED: Implemented in DisplayBar. If the bossbar title should be the time remaining
-
 ### `private boolean running`
 
 If the timer is currently running
@@ -52,7 +48,7 @@ If the color of the bar should change based on time
 
 Logger for timer
 
-### `public Timer(int time, String name, Map<Integer,TimeRunnable> callbacks, Boolean showOnlyTime, JavaPlugin plugin)`
+### `@Deprecated  public Timer(int time, String name, Map<Integer,TimeRunnable> callbacks, Boolean showOnlyTime, JavaPlugin plugin)`
 
 Constructor for Timer
 
@@ -62,10 +58,21 @@ Constructor for Timer
    * `callbacks` — Map of ticks remaining to callbacks
    * `showOnlyTime` — Whether or not to show the time as the bossbar title
    * `plugin` — The Plugin making the timer
+ * **Deprecated:** Parameter showOnlyTime is deprecated, functionality was moved to `DisplayBar` via `Timer.getBar(String)`
 
-### `@Deprecated  public Timer(int time, Map<Integer,TimeRunnable> callbacks, JavaPlugin plugin)`
+### `public Timer(int time, String name, Map<Integer,TimeRunnable> callbacks, JavaPlugin plugin)`
 
 Constructor for Timer
+
+ * **Parameters:**
+   * `time` — Starting time
+   * `name` — Name of the Timer
+   * `callbacks` — Map of ticks remaining to callbacks
+   * `plugin` — The Plugin making the timer
+
+### `public Timer(int time, Map<Integer,TimeRunnable> callbacks, JavaPlugin plugin)`
+
+Constructor for Timer. Timer will be named "default-#"
 
  * **Parameters:**
    * `time` — Starting time
@@ -81,7 +88,7 @@ Constructor for Timer
    * `callbacks` — Map of ticks remaining to callbacks
    * `showOnlyTime` — Whether or not to show the time as the bossbar title
    * `plugin` — The Plugin making the timer
- * **Deprecated**
+ * **Deprecated:** Parameter showOnlyTime is deprecated, functionality was moved to `DisplayBar` via `Timer.getBar(String)`
 
 ### `public int getTicksRemaning()`
 
@@ -106,7 +113,7 @@ Returns the name of the timer
 Sets the name of the timer
 
  * **Parameters:** `name` — New name for the timer
- * **Deprecated**
+ * **Deprecated:** Timer names should not be changed. If you want to change the bosbar title use `Timer.setTitle(String)` instead
 
 ### `public void setTitle(String title)`
 
@@ -277,6 +284,13 @@ Adds a bar to the timer
 Removes a bar from the timer
 
  * **Parameters:** `key` — The bar to remove
+
+### `public DisplayBar getBar(String bar)`
+
+Gets a bar for more fine control
+
+ * **Parameters:** `bar` — Bar name
+ * **Returns:** Bar
 
 ### `private String format(int ticks)`
 
