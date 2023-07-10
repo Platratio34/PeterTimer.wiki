@@ -1,5 +1,9 @@
 ## Documentation
 
+### `public class DisplayBar`
+
+In between class for Minecraft's built in bossbar and timers
+
 ### `public BossBar bar`
 
 Minecraft BossBar
